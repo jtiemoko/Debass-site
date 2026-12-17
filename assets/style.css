@@ -627,73 +627,7 @@
   .whatsapp-float svg{width:29px;height:29px;fill:#fff;position:relative;z-index:2;}
   .whatsapp-pulse{position:absolute;inset:0;border-radius:50%;background:#25D366;opacity:.55;animation:wa-pulse 2.4s ease-out infinite;}
 
-  /* ---------- AGENT CONVERSATIONNEL IA ---------- */
-  .ai-chat-btn{
-    position:fixed;bottom:26px;right:26px;width:60px;height:60px;border-radius:50%;
-    background:linear-gradient(135deg,var(--orange),#d9660a);border:none;cursor:pointer;
-    display:flex;align-items:center;justify-content:center;z-index:200;
-    box-shadow:0 12px 28px -8px rgba(245,129,31,.55);transition:.2s ease;
-  }
-  .ai-chat-btn:hover{transform:translateY(-3px) scale(1.05);}
-  .ai-chat-btn svg{width:26px;height:26px;stroke:#fff;}
-  .ai-chat-dot{position:absolute;top:6px;right:6px;width:11px;height:11px;border-radius:50%;background:#34D399;border:2px solid #fff;}
-  @media(max-width:600px){.ai-chat-btn{width:52px;height:52px;bottom:18px;right:18px;}}
-
-  .ai-chat-panel{
-    position:fixed;bottom:98px;right:26px;width:370px;max-width:calc(100vw - 32px);
-    height:min(560px, calc(100vh - 140px));background:var(--white);border-radius:18px;
-    box-shadow:0 30px 70px -20px rgba(10,42,77,.45);border:1px solid var(--gray-300);
-    display:none;flex-direction:column;overflow:hidden;z-index:201;
-  }
-  .ai-chat-panel.open{display:flex;}
-  @media(max-width:600px){.ai-chat-panel{right:16px;bottom:82px;}}
-
-  .ai-chat-header{background:var(--blue-deep);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
-  .ai-chat-header-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--orange),#d9660a);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-  .ai-chat-header-avatar svg{width:18px;height:18px;stroke:#fff;}
-  .ai-chat-header div h4{font-size:14px;margin:0;}
-  .ai-chat-header div span{font-size:11.5px;color:#8FE0B8;display:flex;align-items:center;gap:5px;}
-  .ai-chat-header div span::before{content:"";width:6px;height:6px;border-radius:50%;background:#34D399;}
-  .ai-chat-close{margin-left:auto;background:none;border:none;color:#fff;opacity:.7;cursor:pointer;padding:4px;}
-  .ai-chat-close:hover{opacity:1;}
-  .ai-chat-close svg{width:18px;height:18px;}
-
-  .ai-chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--bg);}
-
-  .ai-chat-qualify{padding:18px;background:var(--white);border-bottom:1px solid var(--gray-300);}
-  .ai-chat-qualify p{font-size:12.5px;color:var(--gray-600);margin-bottom:12px;line-height:1.5;}
-  .ai-chat-qualify .form-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;}
-  .ai-chat-qualify input{
-    width:100%;padding:9px 11px;border:1px solid var(--gray-300);border-radius:8px;
-    font-family:'Inter',sans-serif;font-size:12.5px;color:var(--ink);
-  }
-  .ai-chat-qualify input:focus{outline:none;border-color:var(--orange);}
-  .ai-chat-qualify-btn{
-    width:100%;margin-top:6px;padding:10px;border:none;border-radius:8px;
-    background:var(--orange);color:#fff;font-weight:700;font-size:13px;cursor:pointer;transition:.2s;
-  }
-  .ai-chat-qualify-btn:hover{background:#dd6f0f;}
-  .ai-chat-qualify-btn:disabled{opacity:.6;cursor:default;}
-
-  .ai-msg{max-width:82%;padding:10px 13px;border-radius:14px;font-size:13px;line-height:1.5;}
-  .ai-msg-bot{background:var(--white);border:1px solid var(--gray-300);color:var(--ink);align-self:flex-start;border-bottom-left-radius:4px;}
-  .ai-msg-user{background:var(--orange);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
-
-  .ai-chat-input-row{display:none;padding:12px;gap:8px;border-top:1px solid var(--gray-300);background:var(--white);flex-shrink:0;}
-  .ai-chat-input-row.active{display:flex;}
-  .ai-chat-input-row input{
-    flex:1;padding:10px 13px;border:1px solid var(--gray-300);border-radius:999px;
-    font-family:'Inter',sans-serif;font-size:13px;
-  }
-  .ai-chat-input-row input:focus{outline:none;border-color:var(--orange);}
-  .ai-chat-input-row button{
-    width:38px;height:38px;border-radius:50%;background:var(--orange);border:none;
-    display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:.2s;
-  }
-  .ai-chat-input-row button:hover{background:#dd6f0f;}
-  .ai-chat-input-row button svg{width:16px;height:16px;stroke:#fff;}
-  @keyframes wa-pulse{0%{transform:scale(1);opacity:.5;}100%{transform:scale(1.9);opacity:0;}}
-  @media(max-width:600px){.whatsapp-float{width:52px;height:52px;bottom:18px;left:18px;}}
+  
 
   /* ---------- SUB-PAGES (solutions & partenaires) ---------- */
   .breadcrumb{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#9FB2CC;display:flex;gap:8px;align-items:center;margin-bottom:24px;flex-wrap:wrap;}
@@ -1004,9 +938,7 @@
     .marquee-band{padding:18px 0;}
   }
 
-/* Chat 3CX en bas à droite : le bouton de l'agent IA est remonté au-dessus pour éviter la superposition */
-.ai-chat-btn{bottom:100px;}
-.ai-chat-panel{bottom:172px;height:min(520px,calc(100vh - 210px));}
+
 
 /* ---------- Page AÏCO ---------- */
 .aico-steps{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;}
@@ -1040,3 +972,38 @@
 .aico-banner-img{display:block;width:100%;height:auto;max-width:100%;}
 @media(min-width:861px){.aico-banner-img{max-height:none;}}
 @media(max-width:860px){.aico-banner-img{max-width:520px;margin:0 auto;}}
+
+/* ---------- BANNIÈRE DE PAGE HARMONISÉE ---------- */
+.pagehero{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,#061a33 0%,var(--blue-deep) 55%,#0e3d70 100%);}
+.pagehero::before{content:"";position:absolute;right:-10%;top:-40%;width:65%;height:180%;background:radial-gradient(closest-side,rgba(245,129,31,.20),rgba(245,129,31,0) 70%);pointer-events:none;}
+.pagehero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,var(--orange),var(--blue) 55%,rgba(27,95,209,0));}
+.pagehero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;max-width:var(--maxw);margin:0 auto;padding:8px 32px 56px;}
+.pagehero .breadcrumb{max-width:none;margin:0 0 22px;padding:0;font-size:12.5px;color:#9fb2cc;}
+.pagehero .breadcrumb a{color:#cfd8e6;text-decoration:none;}
+.pagehero .breadcrumb a:hover{color:#fff;text-decoration:underline;}
+.pagehero .breadcrumb span{color:#9fb2cc;}
+.pagehero .breadcrumb span:last-child{color:#fff;}
+.pagehero .eyebrow{color:var(--orange);margin:0 0 12px;display:block;}
+.pagehero h1{color:#fff;font-size:clamp(30px,4.2vw,50px);line-height:1.1;letter-spacing:-.02em;margin:0;max-width:640px;}
+.pagehero .pagehero-lead{color:#cfd8e6;font-size:17px;line-height:1.7;margin:18px 0 0;max-width:600px;}
+.pagehero-points{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:22px 0 0;}
+.pagehero-points li{font-size:13px;font-weight:600;color:#fff;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.07);}
+.pagehero .hero-ctas{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px;}
+.pagehero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45);}
+.pagehero .btn-ghost:hover{background:rgba(255,255,255,.1);}
+.pagehero-note{margin:14px 0 0;font-size:12.5px;color:#9fb2cc;}
+.pagehero-visual{position:relative;}
+.pagehero-visual img{display:block;width:100%;height:auto;aspect-ratio:7/5;object-fit:cover;border-radius:20px;box-shadow:0 30px 70px -26px rgba(0,0,0,.65);border:1px solid rgba(255,255,255,.14);}
+.pagehero-visual--square img{aspect-ratio:1/1;max-width:480px;margin-left:auto;}
+.pagehero h1 .w1{color:#fff}.pagehero h1 .w2{color:#6fb0ff}.pagehero h1 .w3{color:#b39cff}.pagehero h1 .w4{color:#4fdb98}.pagehero h1 .w5{color:var(--orange)}
+.pagehero--home h1{font-size:clamp(34px,5.2vw,60px);line-height:1.04;}
+.pagehero--home h1 span{display:block;}
+@media(max-width:860px){
+  .pagehero-grid{grid-template-columns:1fr;gap:28px;padding:8px 20px 40px;}
+  .pagehero .pagehero-lead{font-size:16px;}
+  .pagehero-visual img{aspect-ratio:16/11;}
+  .pagehero-visual--square img{aspect-ratio:1/1;max-width:380px;margin:0 auto;}
+}
+section.pagehero{padding:0;}
+.pagehero-grid{padding-top:30px;}
+@media(max-width:860px){.pagehero-grid{padding-top:26px;}}
