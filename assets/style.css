@@ -1007,3 +1007,28 @@
 /* Chat 3CX en bas à droite : le bouton de l'agent IA est remonté au-dessus pour éviter la superposition */
 .ai-chat-btn{bottom:100px;}
 .ai-chat-panel{bottom:172px;height:min(520px,calc(100vh - 210px));}
+
+/* ---------- Page AÏCO ---------- */
+.aico-steps{display:flex;align-items:stretch;gap:12px;flex-wrap:wrap;}
+.aico-step{flex:1 1 160px;background:var(--white);border:1px solid var(--gray-300);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:4px;}
+.aico-step b{font-family:'IBM Plex Mono',monospace;color:var(--orange);font-size:13px;}
+.aico-step span{font-weight:700;color:var(--blue-deep);font-size:18px;}
+.aico-step small{color:var(--gray-600);font-size:13px;}
+.aico-arrow{align-self:center;color:var(--gray-600);font-size:22px;}
+@media(max-width:640px){.aico-arrow{display:none;}}
+.aico-note{margin-top:24px;padding:18px 22px;border-radius:12px;background:var(--blue-soft);color:var(--ink);line-height:1.7;font-size:15px;}
+.aico-note a{color:var(--blue);text-decoration:underline;}
+.aico-dialog{max-width:760px;display:flex;flex-direction:column;gap:12px;}
+.aico-msg{max-width:86%;padding:12px 16px;border-radius:14px;font-size:15px;line-height:1.6;border:1px solid var(--gray-300);background:var(--white);}
+.aico-msg span{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--gray-600);margin-bottom:4px;}
+.aico-aico{align-self:flex-start;background:var(--blue-soft);border-color:transparent;}
+.aico-client{align-self:flex-end;}
+.aico-synth{margin-top:6px;padding:16px 20px;border-radius:12px;border:1px dashed var(--orange);background:var(--orange-soft);font-size:15px;line-height:1.6;}
+.aico-synth b{display:block;color:var(--blue-deep);margin-bottom:4px;}
+.aico-sectors{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:900px){.aico-sectors{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:560px){.aico-sectors{grid-template-columns:1fr;}}
+.aico-sector{background:var(--white);border:1px solid var(--gray-300);border-radius:14px;padding:20px;}
+.aico-sector h4{margin:0 0 8px;color:var(--orange);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;}
+.aico-sector q{display:block;font-weight:700;color:var(--blue-deep);font-size:16px;line-height:1.4;margin-bottom:8px;quotes:"« " " »";}
+.aico-sector p{margin:0;color:var(--gray-600);font-size:14px;line-height:1.6;}
