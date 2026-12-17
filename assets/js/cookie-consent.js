@@ -113,7 +113,7 @@
   function base() {
     var s = document.currentScript || document.querySelector('script[src*="cookie-consent.js"]');
     var src = s ? s.getAttribute('src') : 'assets/js/cookie-consent.js';
-    return src.replace('assets/js/cookie-consent.js', '');
+    return src.replace(/assets\/js\/cookie-consent\.js.*$/, '');
   }
 
   function addFooterLink() {
