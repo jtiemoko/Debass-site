@@ -1036,3 +1036,7 @@
 .aico-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:28px 32px 56px;}
 .aico-hero-img{width:100%;max-width:520px;height:auto;justify-self:end;border-radius:20px;box-shadow:0 30px 70px -24px rgba(0,0,0,.55);}
 @media(max-width:860px){.aico-hero{grid-template-columns:1fr;gap:28px;padding:20px 20px 40px;}.aico-hero-img{justify-self:center;max-width:440px;order:-1;}}
+
+.aico-banner-img{display:block;width:100%;height:auto;max-width:100%;}
+@media(min-width:861px){.aico-banner-img{max-height:none;}}
+@media(max-width:860px){.aico-banner-img{max-width:520px;margin:0 auto;}}
