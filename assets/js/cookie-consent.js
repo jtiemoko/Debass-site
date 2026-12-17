@@ -10,7 +10,7 @@
  */
 (function () {
   var KEY = 'debass_cookie_consent_v1', MONTHS = 12;
-  var CATS = { analytics: 'Mesure d\'audience', thirdparty: 'Services tiers (vidéos YouTube)' };
+  var CATS = { analytics: 'Mesure d\'audience', thirdparty: 'Services tiers (vidéos YouTube, chat en direct)' };
   var GTM_ID = 'GTM-N45BQMCS';
   var listeners = {};
 
@@ -53,6 +53,20 @@
     document.head.appendChild(g);
   });
 
+  // Chat en direct 3CX : chargé uniquement avec la catégorie « thirdparty ».
+  window.DebassConsent.on('thirdparty', function () {
+    if (document.querySelector('call-us-selector')) return;
+    var w = document.createElement('call-us-selector');
+    w.setAttribute('phonesystem-url', 'https://debasstechnologies.3cx.sc:5001');
+    w.setAttribute('party', 'LiveChat113793');
+    w.setAttribute('lang', 'fr');
+    document.body.appendChild(w);
+    var g = document.createElement('script');
+    g.defer = true; g.id = 'tcx-callus';
+    g.src = 'https://downloads-global.3cx.com/downloads/livechatandtalk/v1/callus.js';
+    document.body.appendChild(g);
+  });
+
   var css = '.dc-banner{position:fixed;left:16px;right:16px;bottom:16px;z-index:10000;max-width:760px;margin:0 auto;background:#fff;color:#12161C;border:1px solid #D8DCE2;border-radius:14px;box-shadow:0 18px 50px -12px rgba(10,42,77,.35);padding:20px 22px;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.55}' +
     '.dc-banner h2{font:700 16px Sora,Inter,sans-serif;margin:0 0 6px;color:#0A2A4D}.dc-banner p{margin:0;color:#5B6472}.dc-banner a{color:#1B5FD1;text-decoration:underline}' +
     '.dc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}' +
@@ -71,10 +85,10 @@
     b.id = 'dc-banner'; b.className = 'dc-banner'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-labelledby', 'dc-title');
     b.innerHTML =
       '<h2 id="dc-title">Votre vie privée</h2>' +
-      '<p>Ce site utilise uniquement les cookies nécessaires à son fonctionnement. Avec votre accord, nous pouvons aussi activer des services tiers (vidéos YouTube) et la mesure d\'audience (Google Tag Manager / Google Analytics). Vous pouvez modifier votre choix à tout moment. <a href="' + base() + 'entreprise/politique-confidentialite.html#cookies">En savoir plus</a></p>' +
+      '<p>Ce site utilise uniquement les cookies nécessaires à son fonctionnement. Avec votre accord, nous pouvons aussi activer des services tiers (vidéos YouTube, chat en direct 3CX) et la mesure d\'audience (Google Tag Manager / Google Analytics). Vous pouvez modifier votre choix à tout moment. <a href="' + base() + 'entreprise/politique-confidentialite.html#cookies">En savoir plus</a></p>' +
       '<div class="dc-prefs" id="dc-prefs">' +
         '<label class="dc-row"><input type="checkbox" checked disabled><div><b>Nécessaires</b><span>Fonctionnement du site et mémorisation de ce choix. Toujours actifs.</span></div></label>' +
-        '<label class="dc-row"><input type="checkbox" id="dc-thirdparty"' + (cur.thirdparty ? ' checked' : '') + '><div><b>' + CATS.thirdparty + '</b><span>Lecture des vidéos YouTube intégrées ; YouTube peut déposer ses propres cookies.</span></div></label>' +
+        '<label class="dc-row"><input type="checkbox" id="dc-thirdparty"' + (cur.thirdparty ? ' checked' : '') + '><div><b>' + CATS.thirdparty + '</b><span>Lecture des vidéos YouTube intégrées et chat en direct 3CX ; ces services peuvent déposer leurs propres cookies.</span></div></label>' +
         '<label class="dc-row"><input type="checkbox" id="dc-analytics"' + (cur.analytics ? ' checked' : '') + '><div><b>' + CATS.analytics + '</b><span>Statistiques de fréquentation (pages vues, sources, appareils) via Google Tag Manager et Google Analytics.</span></div></label>' +
       '</div>' +
       '<div class="dc-actions">' +

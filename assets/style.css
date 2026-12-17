@@ -1003,3 +1003,7 @@
     .hero-banner-img{height:340px;object-fit:cover;object-position:0% center;}
     .marquee-band{padding:18px 0;}
   }
+
+/* Chat 3CX en bas à droite : le bouton de l'agent IA est remonté au-dessus pour éviter la superposition */
+.ai-chat-btn{bottom:100px;}
+.ai-chat-panel{bottom:172px;height:min(520px,calc(100vh - 210px));}
