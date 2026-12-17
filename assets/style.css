@@ -1032,3 +1032,7 @@
 .aico-sector h4{margin:0 0 8px;color:var(--orange);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-family:'IBM Plex Mono',monospace;}
 .aico-sector q{display:block;font-weight:700;color:var(--blue-deep);font-size:16px;line-height:1.4;margin-bottom:8px;quotes:"« " " »";}
 .aico-sector p{margin:0;color:var(--gray-600);font-size:14px;line-height:1.6;}
+
+.aico-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:28px 32px 56px;}
+.aico-hero-img{width:100%;max-width:520px;height:auto;justify-self:end;border-radius:20px;box-shadow:0 30px 70px -24px rgba(0,0,0,.55);}
+@media(max-width:860px){.aico-hero{grid-template-columns:1fr;gap:28px;padding:20px 20px 40px;}.aico-hero-img{justify-self:center;max-width:440px;order:-1;}}
